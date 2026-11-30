@@ -40,6 +40,8 @@ The TPU server only listens on `127.0.0.1`. My laptop talks to it through an SSH
 - Google ADK, with LiteLLM to connect it to the vLLM endpoint
 - Hosted comparison: Gemini 3.5 Flash on Vertex AI
 
+**Why Gemma 3?** I used Gemma 3 4B and 12B because they have stable, out-of-the-box support in `vllm-torchtpu` on a single 32 GB Cloud TPU v6e-1 (including structured JSON output, 256-token prefix caching, and automatic fp8 cache compression). The pipeline itself is model-agnostic—to switch to a newer model like Gemma 4, just change `MODEL` in `step1_tpu_setup_and_serve.sh` and `TPU_MODEL` in `.env` without changing any agent code.
+
 ## Results
 
 ### 1. Does prompt order matter for cache reuse?
