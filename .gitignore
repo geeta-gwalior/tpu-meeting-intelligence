@@ -10,3 +10,11 @@ __pycache__/
 
 # OS
 .DS_Store
+
+# Extra safety: credentials and caches
+.env.*
+!.env.example
+*credentials*.json
+*service-account*.json
+.pytest_cache/
+.ipynb_checkpoints/

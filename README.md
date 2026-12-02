@@ -1,5 +1,9 @@
 # Private Meeting Intelligence on Cloud TPUs
 
+Part of #TorchTPUSprint
+
+Blog post: [I built a private multi-agent meeting assistant on a single Cloud TPU. Here is what actually happened](https://medium.com/google-developer-experts/i-built-a-private-multi-agent-meeting-assistant-on-a-single-cloud-tpu-here-is-what-actually-c0b381135a35)
+
 A multi-agent app that reads a meeting transcript and pulls out the summary, decisions, risks and action items as JSON. The model is Gemma 3, running on my own Cloud TPU v6e with vLLM-TorchTPU, so the meeting text never goes to an outside API.
 
 I built this for a TPU sprint. I wanted to answer three questions:
@@ -123,7 +127,6 @@ Going from 1 to 16 meetings at once gave about 9.5x more meetings per hour on th
 | `step5_generate_charts.py` | Draws the charts for results 1 and 2 |
 | `step6_concurrency_benchmark.py` | Result 3 (many meetings at once). Saves `concurrency_results.json` and its chart |
 | `demo_ui.py` | Streamlit demo |
-| `BLOG_POST.md` | Blog draft and video outline |
 
 ## Running it
 
@@ -133,8 +136,10 @@ Going from 1 to 16 meetings at once gave about 9.5x more meetings per hour on th
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 cp .env.example .env   # then put your GCP project ID in .env
-gcloud auth application-default login
+gcloud auth application-default login   # only needed for the hosted Gemini mode
 ```
+
+This needs Python 3 on your laptop. `requirements.txt` lists the exact package versions used.
 
 **Demo.** Works without a TPU by using the hosted Gemini model. If the TPU tunnel is up, it uses the TPU.
 
@@ -157,3 +162,11 @@ Delete the TPU as soon as you finish. A v6e-1 costs about $2.70 an hour on-deman
 ```bash
 gcloud compute tpus tpu-vm delete meeting-tpu --project=$PROJECT_ID --zone=europe-west4-a --quiet
 ```
+
+## Contributions welcome
+
+Issues and pull requests are welcome, for example new benchmark results, bug reports and docs fixes. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. Do not share real or confidential meeting data.
+
+## License
+
+The code in this repository is licensed under the [Apache License 2.0](LICENSE). This license covers my code only. The Gemma models have their own terms, which you must accept on Hugging Face and follow when you use them. See the [Gemma terms of use](https://ai.google.dev/gemma/terms).
